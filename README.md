@@ -4,13 +4,13 @@
 
 
 
-https://github.com/user-attachments/assets/995f1709-85bb-4c6b-8cf3-573899152b49
+https://github.com/user-attachments/assets/46d76fdf-15e6-48e3-a01e-830889ccd648
 
 
 
 **[Watch or download the demo](https://github.com/fatinm1/lectureKit/releases/download/demo-v1/LectureKit-Demo.mp4)** · 60 seconds
 
-See how a YouTube lecture becomes an outline, summaries, semantic search, flashcards, and translated study material.
+Real footage on an MIT 6.006 lecture: a timestamped outline that jumps the video, flashcards, and Ask the lecture, with answers that cite timestamps and say when the lecture doesn't cover a question.
 
 **Turn any YouTube lecture into intelligence — instantly.**
 
