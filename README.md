@@ -101,7 +101,7 @@ A provost pastes multiple lecture URLs and their course learning objectives and 
 ### Agent 3 — Search Agent
 
 - Embeds transcript chunks **locally** using `sentence-transformers` `all-MiniLM-L6-v2`
-- Stores vectors in **ChromaDB** with cosine distance (one collection per video_id)
+- Stores vectors in **Postgres + pgvector** when `DATABASE_URL` is set, otherwise in local **ChromaDB** (one collection per video_id); both use cosine distance
 - Skips reindexing if collection already exists
 - Under 0.02s search latency
 
@@ -116,13 +116,13 @@ A provost pastes multiple lecture URLs and their course learning objectives and 
 
 - Audits lecture across pedagogy, accessibility, equity, and clarity
 - Uses **Claude Sonnet** with max 8000 tokens
-- Transcript truncated at 6000 words before sending
+- Background jobs read the whole lecture: transcripts over 6,000 words are condensed into section notes first (map-reduce)
 - Returns overall score, top priority fix, 4 category audits, 5 prioritized fixes with timestamps and suggested rewrites
 
 ### Agent 6 — Provost Agent
 
 - Accepts up to 10 YouTube URLs + learning objectives text
-- Truncates each lecture to 4000 words
+- Background jobs read each lecture in full: transcripts over 4,000 words are condensed into section notes first (map-reduce)
 - Maps objectives to covered/partial/missing with evidence and timestamps
 - Handles partial failures gracefully — processes successful URLs and reports which ones failed
 
